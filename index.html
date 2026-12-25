@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>🌟 English Adventure – Grade 2</title>
+<style>
+  /* ── GLOBAL ─────────────────────────────────────────── */
+  @import url('https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap');
+
+  :root{
+    --sky:#6EC6F5; --sun:#FFD93D; --green:#6BCB77; --coral:#FF6B6B;
+    --purple:#A855F7; --pink:#F472B6; --orange:#FB923C; --blue:#3B82F6;
+    --card:#FFFFFF; --bg:#F0F8FF; --text:#1E293B; --shadow:rgba(0,0,0,.12);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Nunito',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden}
+
+  /* ANIMATED BACKGROUND */
+  body::before{
+    
+    
+    content:'';position:fixed;inset:0;
+    background:linear-gradient(135deg,#e0f7fa 0%,#fce4ec 50%,#e8f5e9 100%);
+    z-index:-2;
+  }
+  .bubble{position:fixed;border-radius:50%;opacity:.18;z-index:-1;animation:float 8s ease-in-out infinite}
+  @keyframes float{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-30px) scale(1.05)}}
+
+  /* ── HEADER ─────────────────────────────────────────── */
+  header{
+    background:linear-gradient(90deg,#FF6B6B,#FFD93D,#6BCB77,#6EC6F5,#A855F7);
+    background-size:300% 100%; animation:rainbow 15s linear infinite;
+    padding:14px 24px; display:flex; align-items:center; justify-content:space-between;
+    box-shadow:0 4px 16px var(--shadow); position:sticky; top:0; z-index:100;
+    background-image: url("https://lh3.googleusercontent.com/u/0/d/1Inw6PtwNsgrtwDFe8foxYLDHWOiUhdzJ");
+    background-size: fill;
+            background-position: fitt;
+            background-attachment:absolut;
+  }
+  @keyframes rainbow{0%{background-position:0% 50%}100%{background-position:100% 50%}}
+  .logo{font-family:'Fredoka One',cursive;font-size:1.6rem;color:#fff;text-shadow:2px 2px 4px rgba(0,0,0,.2);letter-spacing:1px}
+  .stars-bar{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.3);
+    padding:6px 14px;border-radius:30px}
+  .stars-bar span{font-size:1.1rem;font-weight:800;color:#fff}
+
+  /* ── MAIN MENU ──────────────────────────────────────── */
+  #home{padding:24px 16px;max-width:900px;margin:0 auto}
+  .greeting{text-align:center;margin-bottom:28px}
+  .greeting h1{font-family:'Fredoka One',cursive;font-size:2.2rem;color:#4B0082;line-height:1.2}
+  .greeting p{font-size:1.05rem;color:#475569;margin-top:6px}
+
+  .menu-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:20px}
+  .menu-card{
+    background:#fff; border-radius:22px; padding:26px 14px; text-align:center;
+    cursor:pointer; transition:transform .25s,box-shadow .25s;
+    box-shadow:0 6px 20px var(--shadow);
+    border-bottom:5px solid transparent;
+  }
+  .menu-card:hover{transform:translateY(-8px) scale(1.03);box-shadow:0 16px 32px var(--shadow)}
+  .menu-card .icon{font-size:3rem;margin-bottom:10px;display:block}
+  .menu-card h3{font-size:1rem;font-weight:800;margin-bottom:4px}
+  .menu-card p{font-size:.78rem;color:#64748b}
+  .mc1{border-color:#FF6B6B} .mc2{border-color:#FFD93D} .mc3{border-color:#6BCB77}
+  .mc4{border-color:#6EC6F5} .mc5{border-color:#A855F7} .mc6{border-color:#FB923C}
+
+  /* ── SECTION WRAPPER ────────────────────────────────── */
+  .section{display:none;padding:20px 16px;max-width:860px;margin:0 auto}
+  .section.active{display:block}
+  .sec-header{display:flex;align-items:center;gap:12px;margin-bottom:22px}
+  .back-btn{
+    background:#fff;border:none;border-radius:12px;padding:8px 16px;
+    font-family:'Nunito',sans-serif;font-size:.9rem;font-weight:700;
+    cursor:pointer;box-shadow:0 3px 10px var(--shadow);transition:transform .15s;
+    display:flex;align-items:center;gap:6px;
+  }
+  .back-btn:hover{transform:scale(1.06)}
+  .sec-title{font-family:'Fredoka One',cursive;font-size:1.6rem}
+
+  /* ── ALPHABET ───────────────────────────────────────── */
+  .alpha-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(90px,1fr));gap:14px}
+  .alpha-card{
+    background:#fff;border-radius:16px;padding:16px 8px;text-align:center;
+    cursor:pointer;transition:transform .2s,background .2s;
+    box-shadow:0 4px 12px var(--shadow);
+  }
+  .alpha-card:hover,.alpha-card.active-card{background:#FFD93D;transform:scale(1.1)}
+  .alpha-card .big{font-family:'Fredoka One',cursive;font-size:2rem;color:#7C3AED}
+  .alpha-card .small{font-size:.75rem;color:#64748b;font-weight:600}
+  .alpha-detail{
+    background:#fff;border-radius:20px;padding:22px;margin-top:20px;
+    display:none;text-align:center;box-shadow:0 6px 20px var(--shadow);
+    animation:slideUp .3s ease;
+  }
+  @keyframes slideUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+  .alpha-detail .big-letter{font-family:'Fredoka One',cursive;font-size:5rem;color:#7C3AED;line-height:1}
+  .alpha-detail .example-emoji{font-size:3.5rem;margin:10px 0}
+  .alpha-detail .example-word{font-size:1.4rem;font-weight:800;color:#1E293B}
+  .alpha-detail .phonics{font-size:1rem;color:#64748b;margin-top:4px}
+
+  /* ── SIGHT WORDS ────────────────────────────────────── */
+  .flashcard-area{display:flex;flex-direction:column;align-items:center;gap:20px}
+  .flashcard{
+    width:300px;height:180px;border-radius:24px;
+    background:linear-gradient(135deg,#667eea,#764ba2);
+    display:flex;align-items:center;justify-content:center;
+    cursor:pointer;box-shadow:0 10px 30px rgba(102,126,234,.4);
+    transition:transform .15s;
+  }
+  .flashcard:hover{transform:scale(1.04)}
+  .flashcard .word{font-family:'Fredoka One',cursive;font-size:3rem;color:#eee;text-shadow:2px 2px 6px rgba(0,0,0,.2)}
+  .flashcard .hint{font-size:1rem;color:rgba(255,255,255,.8);margin-top:6px}
+  .fc-controls{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+  .fc-btn{
+    padding:10px 26px;border:none;border-radius:14px;font-family:'Nunito',sans-serif;
+    font-size:1rem;font-weight:700;cursor:pointer;transition:transform .15s,box-shadow .15s;
+    box-shadow:0 4px 12px var(--shadow);
+  }
+  .fc-btn:hover{transform:translateY(-3px);box-shadow:0 8px 18px var(--shadow)}
+  .fc-btn.prev{background:#E2E8F0;color:#1E293B}
+  .fc-btn.next{background:var(--green);color:#fff}
+  .fc-btn.flip{background:var(--sun);color:#1E293B}
+  .progress-bar{width:100%;max-width:300px;height:12px;background:#E2E8F0;border-radius:99px;overflow:hidden}
+  .progress-fill{height:100%;background:linear-gradient(90deg,#6BCB77,#3B82F6);border-radius:99px;transition:width .4s}
+  .fc-counter{font-size:.9rem;color:#64748b;font-weight:600}
+
+  /* ── SPELLING QUIZ ──────────────────────────────────── */
+  .quiz-box{background:#fff;border-radius:22px;padding:28px 24px;box-shadow:0 6px 20px var(--shadow)}
+  .quiz-emoji{font-size:5rem;text-align:center;display:block;margin-bottom:8px;animation:bounce .6s ease infinite alternate}
+  @keyframes bounce{from{transform:translateY(0)}to{transform:translateY(-10px)}}
+  .quiz-hint{text-align:center;font-size:1.2rem;font-weight:700;color:#475569;margin-bottom:20px}
+  .letter-slots{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:20px}
+  .slot{
+    width:48px;height:52px;border:3px solid #CBD5E1;border-radius:12px;
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Fredoka One',cursive;font-size:1.6rem;color:#7C3AED;
+    background:#F8FAFC;transition:border-color .2s,background .2s;
+  }
+  .slot.filled{border-color:#6BCB77;background:#F0FDF4}
+  .slot.wrong{border-color:#FF6B6B;background:#FFF1F2;animation:shake .4s}
+  .slot.correct{border-color:#6BCB77;background:#DCFCE7}
+  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+  .letter-btns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:18px}
+  .letter-btn{
+    width:44px;height:44px;border:none;border-radius:10px;
+    background:linear-gradient(135deg,#667eea,#764ba2);color:#fff;
+    font-family:'Fredoka One',cursive;font-size:1.2rem;cursor:pointer;
+    transition:transform .15s,opacity .2s;box-shadow:0 3px 8px rgba(102,126,234,.4);
+  }
+  .letter-btn:hover{transform:scale(1.15)}
+  .letter-btn:disabled{opacity:.35;cursor:not-allowed;transform:none}
+  .quiz-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  .quiz-btn{
+    padding:10px 22px;border:none;border-radius:14px;font-family:'Nunito',sans-serif;
+    font-size:.95rem;font-weight:700;cursor:pointer;transition:transform .15s;
+    box-shadow:0 4px 10px var(--shadow);
+  }
+  .quiz-btn:hover{transform:translateY(-3px)}
+  .qbtn-check{background:var(--green);color:#fff}
+  .qbtn-clear{background:#F1F5F9;color:#334155}
+  .qbtn-next{background:var(--blue);color:#fff}
+  .quiz-feedback{text-align:center;font-size:1.2rem;font-weight:800;margin-top:16px;min-height:36px;transition:all .3s}
+  .quiz-score{display:flex;gap:12px;justify-content:center;margin-bottom:18px}
+  .score-box{background:#F8FAFC;border-radius:12px;padding:8px 18px;font-weight:700;font-size:.95rem}
+
+  /* ── WORD MATCH ─────────────────────────────────────── */
+  .match-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:560px;margin:0 auto}
+  .match-col{display:flex;flex-direction:column;gap:10px}
+  .match-item{
+    padding:14px 18px;border-radius:14px;font-weight:700;font-size:1rem;
+    cursor:pointer;border:3px solid transparent;transition:all .2s;
+    box-shadow:0 3px 10px var(--shadow);text-align:center;
+  }
+  .match-word{background:#EFF6FF;color:#1E40AF}
+  .match-pic{background:#FFF7ED;color:#92400E;font-size:1.5rem}
+  .match-item:hover{transform:scale(1.04)}
+  .match-item.selected{border-color:#7C3AED;background:#F3E8FF}
+  .match-item.matched{border-color:#6BCB77;background:#F0FDF4;cursor:default;opacity:.7}
+  .match-item.wrong-match{border-color:#FF6B6B;background:#FFF1F2;animation:shake .4s}
+  .match-status{text-align:center;font-size:1.1rem;font-weight:700;margin-top:18px;color:#7C3AED}
+
+  /* ── FILL-IN-THE-BLANK ──────────────────────────────── */
+  .fib-box{background:#fff;border-radius:22px;padding:28px 24px;box-shadow:0 6px 20px var(--shadow);margin-bottom:18px}
+  .fib-sentence{font-size:1.25rem;font-weight:700;line-height:2;color:#1E293B;text-align:center}
+  .fib-input{
+    border:3px dashed #A855F7;border-radius:10px;padding:4px 10px;
+    font-family:'Fredoka One',cursive;font-size:1.2rem;color:#7C3AED;
+    background:#F5F3FF;width:110px;text-align:center;outline:none;
+    transition:border-color .2s;
+  }
+  .fib-input:focus{border-color:#7C3AED;background:#EDE9FE}
+  .fib-options{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:16px 0}
+  .fib-opt{
+    padding:8px 20px;border:2px solid #CBD5E1;border-radius:12px;
+    background:#fff;font-family:'Nunito',sans-serif;font-weight:700;font-size:.95rem;
+    cursor:pointer;transition:all .2s;
+  }
+  .fib-opt:hover{border-color:#A855F7;background:#F5F3FF;color:#7C3AED}
+  .fib-opt.selected{border-color:#A855F7;background:#F5F3FF;color:#7C3AED}
+  .fib-opt.correct{border-color:#6BCB77;background:#F0FDF4;color:#166534}
+  .fib-opt.wrong{border-color:#FF6B6B;background:#FFF1F2;color:#991B1B}
+  .fib-feedback{text-align:center;font-size:1.1rem;font-weight:800;min-height:32px}
+
+  /* ── READING ────────────────────────────────────────── */
+  .story-card{background:#fff;border-radius:22px;padding:24px;box-shadow:0 6px 20px var(--shadow);margin-bottom:20px}
+  .story-title{font-family:'Fredoka One',cursive;font-size:1.4rem;color:#7C3AED;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+  .story-text{font-size:1.1rem;line-height:1.9;color:#334155}
+  .story-text .highlight{background:#FFF9C4;border-radius:4px;padding:0 3px;font-weight:700}
+  .q-card{background:#F8FAFC;border-radius:16px;padding:16px;margin-bottom:12px}
+  .q-text{font-weight:700;margin-bottom:10px;font-size:1rem}
+  .q-opts{display:flex;flex-direction:column;gap:8px}
+  .q-opt{
+    padding:10px 16px;border-radius:12px;border:2px solid #CBD5E1;background:#fff;
+    cursor:pointer;font-size:.95rem;font-weight:600;transition:all .2s;text-align:left;
+  }
+  .q-opt:hover{border-color:#A855F7;background:#F5F3FF}
+  .q-opt.correct{border-color:#6BCB77;background:#DCFCE7;color:#166534}
+  .q-opt.wrong{border-color:#FF6B6B;background:#FFF1F2;color:#991B1B}
+
+  /* ── GRAMMAR ────────────────────────────────────────── */
+  .gram-tabs{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap}
+  .gram-tab{
+    padding:8px 18px;border:none;border-radius:14px;cursor:pointer;
+    font-family:'Nunito',sans-serif;font-weight:700;font-size:.9rem;
+    background:#E2E8F0;color:#475569;transition:all .2s;
+  }
+  .gram-tab.active{background:#7C3AED;color:#fff;box-shadow:0 4px 12px rgba(124,58,237,.35)}
+  .gram-panel{display:none}
+  .gram-panel.active{display:block;animation:slideUp .3s}
+  .gram-card{background:#fff;border-radius:18px;padding:20px;box-shadow:0 4px 14px var(--shadow);margin-bottom:14px}
+  .gram-title{font-family:'Fredoka One',cursive;font-size:1.2rem;margin-bottom:10px}
+  .gram-examples{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .gram-chip{
+    padding:6px 14px;border-radius:20px;font-size:.9rem;font-weight:700;
+  }
+  .noun-chip{background:#DBEAFE;color:#1E40AF}
+  .verb-chip{background:#DCFCE7;color:#166534}
+  .adj-chip{background:#FEF9C3;color:#854D0E}
+  .gram-sort{margin-top:16px}
+  .gram-sort-items{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+  .drag-word{
+    padding:8px 16px;border-radius:12px;background:#F3E8FF;color:#7C3AED;
+    font-weight:700;cursor:pointer;border:2px solid transparent;transition:all .2s;
+    user-select:none;
+  }
+  .drag-word:hover{border-color:#7C3AED;transform:scale(1.05)}
+  .sort-boxes{display:flex;gap:12px;flex-wrap:wrap}
+  .sort-box{
+    flex:1;min-width:140px;border-radius:14px;padding:12px;border:2px dashed #CBD5E1;
+    min-height:70px;transition:border-color .2s;
+  }
+  .sort-box-title{font-size:.8rem;font-weight:800;color:#64748b;margin-bottom:8px;text-transform:uppercase;letter-spacing:.5px}
+  .placed-word{display:inline-block;padding:5px 12px;border-radius:8px;font-size:.85rem;font-weight:700;margin:3px;cursor:pointer}
+
+  /* ── CELEBRATION ─────────────────────────────────────── */
+  .confetti{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:999}
+  .confetti-piece{position:absolute;width:10px;height:10px;border-radius:2px;animation:confettiFall linear forwards}
+  @keyframes confettiFall{
+    0%{transform:translateY(-10px) rotate(0deg);opacity:1}
+    100%{transform:translateY(100vh) rotate(720deg);opacity:0}
+  }
+  .toast{
+    position:fixed;bottom:30px;left:50%;transform:translateX(-50%);
+    background:#1E293B;color:#fff;padding:14px 28px;border-radius:20px;
+    font-weight:700;font-size:1.1rem;z-index:9999;opacity:0;
+    transition:opacity .3s;pointer-events:none;
+    display:flex;align-items:center;gap:8px;
+  }
+  .toast.show{opacity:1}
+
+  /* ── RESPONSIVE ─────────────────────────────────────── */
+  @media(max-width:500px){
+    .logo{font-size:1.2rem}
+    .menu-grid{grid-template-columns:repeat(2,1fr)}
+    .flashcard{width:260px;height:150px}
+    .flashcard .word{font-size:2.2rem}
+    .match-grid{gap:8px}
+    .match-item{padding:10px 8px;font-size:.85rem}
+  }
+</style>
+</head>
+<body>
+
+<!-- Decorative Bubbles -->
+<div class="bubble" style="width:200px;height:200px;background:#FF6B6B;top:10%;left:-4%;animation-delay:0s"></div>
+<div class="bubble" style="width:150px;height:150px;background:#6BCB77;top:60%;right:-3%;animation-delay:2s"></div>
+<div class="bubble" style="width:120px;height:120px;background:#FFD93D;bottom:5%;left:30%;animation-delay:4s"></div>
+
+<!-- HEADER -->
+<header>
+  <div class="logo">🌟 English Adventure for Alfaz and mayda</div>
+  <div class="stars-bar">⭐ <span id="totalStars">0</span> Stars</div>
+</header>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- ══════════════ HOME ══════════════ -->
+<div id="home" class="section active">
+  <div class="greeting">
+    <h1>Hello, Alfaz <br> Hello, Mayda! 👋</h1>
+    <p></p>
+  </div>
+  <div class="menu-grid">
+    <div class="menu-card mc1" onclick="showSection('alphabet')">
+      <span class="icon">🔤</span>
+      <h3>Alphabet</h3>
+      <p> a to z</p>
+    </div>
+    <div class="menu-card mc2" onclick="showSection('sightwords')">
+      <span class="icon">👁️</span>
+      <h3>  Sight Words</h3>
+      <p>Flash cards for common words</p>
+    </div>
+    <div class="menu-card mc3" onclick="showSection('spelling')">
+      <span class="icon">✏️</span>
+      <h3>Spelling Quiz</h3>
+      <p>Spell the picture words!</p>
+    </div>
+    <div class="menu-card mc4" onclick="showSection('matching')">
+      <span class="icon">🎯</span>
+      <h3>Word Match</h3>
+      <p>Match words with pictures</p>
+    </div>
+    <div class="menu-card mc5" onclick="showSection('reading')">
+      <span class="icon">📖</span>
+      <h3>Reading</h3>
+      <p>Short stories & questions</p>
+    </div>
+    <div class="menu-card mc6" onclick="showSection('grammar')">
+      <span class="icon">🧠</span>
+      <h3>Grammar</h3>
+      <p>Nouns, Verbs & Adjectives</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ ALPHABET ══════════════ -->
+<div id="alphabet" class="section">
+  <div class="sec-header">
+    <button class="back-btn" onclick="showSection('home')">◀ Back</button>
+    <span class="sec-title" style="color:#FF6B6B">🔤 Alphabet Explorer</span>
+  </div>
+  <div class="alpha-grid" id="alphaGrid"></div>
+  <div class="alpha-detail" id="alphaDetail">
+    <div class="big-letter" id="adLetter"></div>
+    <div class="example-emoji" id="adEmoji"></div>
+    <div class="example-word" id="adWord"></div>
+    <div class="phonics" id="adPhonics"></div>
+  </div>
+</div>
+
+<!-- ══════════════ SIGHT WORDS ══════════════ -->
+<div id="sightwords" class="section">
+  <div class="sec-header">
+    <button class="back-btn" onclick="showSection('home')">◀ Back</button>
+    <span class="sec-title" style="color:#FFD93D">👁️ Sight Words</span>
+  </div>
+  <div class="flashcard-area">
+    <div class="progress-bar"><div class="progress-fill" id="swProgress"></div></div>
+    <div class="fc-counter" id="swCounter">Word 1 of 30</div>
+    <div class="flashcard" id="flashcard" onclick="flipCard()">
+      <div style="text-align:center">
+        <div class="word" id="fcWord"></div>
+        <div class="hint" id="fcHint">Tap to see example</div>
+      </div>
+    </div>
+    <div class="fc-controls">
+      <button class="fc-btn prev" onclick="swMove(-1)">◀ Prev</button>
+      <button class="fc-btn flip" onclick="flipCard()">🔄 Flip</button>
+      <button class="fc-btn next" onclick="swMove(1)">Next ▶</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ SPELLING ══════════════ -->
+<div id="spelling" class="section">
+  <div class="sec-header">
+    <button class="back-btn" onclick="showSection('home')">◀ Back</button>
+    <span class="sec-title" style="color:#6BCB77">✏️ Spelling Quiz</span>
+  </div>
+  <div class="quiz-score">
+    <div class="score-box">✅ Correct: <span id="spCorrect">0</span></div>
+    <div class="score-box">❌ Wrong: <span id="spWrong">0</span></div>
+    <div class="score-box">📝 <span id="spNum">1</span>/15</div>
+  </div>
+  <div class="quiz-box">
+    <span class="quiz-emoji" id="spEmoji"></span>
+    <div class="quiz-hint" id="spHint"></div>
+    <div class="letter-slots" id="spSlots"></div>
+    <div class="letter-btns" id="spLetters"></div>
+    <div class="quiz-actions">
+      <button class="quiz-btn qbtn-clear" onclick="clearSpelling()">🗑️ Clear</button>
+      <button class="quiz-btn qbtn-check" onclick="checkSpelling()">✅ Check</button>
+      <button class="quiz-btn qbtn-next" onclick="nextSpelling()" id="spNextBtn" style="display:none">Next ▶</button>
+    </div>
+    <div class="quiz-feedback" id="spFeedback"></div>
+  </div>
+</div>
+
+<!-- ══════════════ WORD MATCH ══════════════ -->
+<div id="matching" class="section">
+  <div class="sec-header">
+    <button class="back-btn" onclick="showSection('home')">◀ Back</button>
+    <span class="sec-title" style="color:#6EC6F5">🎯 Word Match</span>
+  </div>
+  <p style="text-align:center;color:#64748b;margin-bottom:16px">Click a word, then click its matching picture!</p>
+  <div class="match-grid">
+    <div class="match-col" id="matchWords"></div>
+    <div class="match-col" id="matchPics"></div>
+  </div>
+  <div class="match-status" id="matchStatus"></div>
+  <div style="text-align:center;margin-top:16px">
+    <button class="fc-btn next" onclick="loadMatch()" style="display:inline-block">🔄 New Round</button>
+  </div>
+</div>
+
+<!-- ══════════════ READING ══════════════ -->
+<div id="reading" class="section">
+  <div class="sec-header">
+    <button class="back-btn" onclick="showSection('home')">◀ Back</button>
+    <span class="sec-title" style="color:#A855F7">📖 Reading Corner</span>
+  </div>
+  <div id="readingContent"></div>
+  <div style="text-align:center;margin-top:8px">
+    <button class="fc-btn next" onclick="nextStory()">📖 Next Story</button>
+  </div>
+</div>
+
+<!-- ══════════════ GRAMMAR ══════════════ -->
+<div id="grammar" class="section">
+  <div class="sec-header">
+    <button class="back-btn" onclick="showSection('home')">◀ Back</button>
+    <span class="sec-title" style="color:#FB923C">🧠 Grammar Zone</span>
+  </div>
+  <div class="gram-tabs">
+    <button class="gram-tab active" onclick="showGram('nouns')">📦 Nouns</button>
+    <button class="gram-tab" onclick="showGram('verbs')">🏃 Verbs</button>
+    <button class="gram-tab" onclick="showGram('adjectives')">🎨 Adjectives</button>
+    <button class="gram-tab" onclick="showGram('sort')">🔀 Word Sort</button>
+  </div>
+  <div id="gramContent"></div>
+</div>
+
+<script>
+/* ═══════════════ DATA ═══════════════ */
+const alphabet=[
+  {l:'A',e:'🍎',w:'Alfez',p:'/æ/ as in "ant"'},
+  {l:'B',e:'🐻',w:'Babye',p:'/b/ as in "ball"'},
+  {l:'C',e:'🐱',w:'Cat',p:'/k/ as in "cup"'},
+  {l:'D',e:'🐶',w:'Dog',p:'/d/ as in "door"'},
+  {l:'E',e:'🥚',w:'Egg',p:'/ɛ/ as in "end"'},
+  {l:'F',e:'🐸',w:'Frog',p:'/f/ as in "fun"'},
+  {l:'G',e:'🍇',w:'Grapes',p:'/g/ as in "go"'},
+  {l:'H',e:'🏠',w:'House',p:'/h/ as in "hat"'},
+  {l:'I',e:'🍦',w:'Ice cream',p:'/aɪ/ as in "ice"'},
+  {l:'J',e:'🃏',w:'Joker',p:'/dʒ/ as in "jump"'},
+  {l:'K',e:'🪁',w:'Kite',p:'/k/ as in "king"'},
+  {l:'L',e:'🦁',w:'Lion',p:'/l/ as in "leg"'},
+  {l:'M',e:'🌙',w:'Mayda',p:'/m/ as in "map"'},
+  {l:'N',e:'🌙',w:'Night',p:'/n/ as in "net"'},
+  {l:'O',e:'🦦',w:'Otter',p:'/ɒ/ as in "ox"'},
+  {l:'P',e:'🐧',w:'Penguin',p:'/p/ as in "pet"'},
+  {l:'Q',e:'👑',w:'Queen',p:'/kw/ as in "quick"'},
+  {l:'R',e:'🌈',w:'Rainbow',p:'/r/ as in "red"'},
+  {l:'S',e:'🌞',w:'Sebrina',p:'/s/ as in "sit"'},
+  {l:'T',e:'🐯',w:'Tiger',p:'/t/ as in "top"'},
+  {l:'U',e:'☂️',w:'Umbrella',p:'/ʌ/ as in "up"'},
+  {l:'V',e:'🎻',w:'Violin',p:'/v/ as in "van"'},
+  {l:'W',e:'🐳',w:'Whale',p:'/w/ as in "wet"'},
+  {l:'X',e:'🎸',w:'Xylophone',p:'/z/ or /ks/'},
+  {l:'Y',e:'🪀',w:'Yo-yo',p:'/j/ as in "yes"'},
+  {l:'Z',e:'🦓',w:'Zebra',p:'/z/ as in "zip"'}
+];
+
+const sightWords=[
+  {w:'the',ex:'The cat is big.'},
+  {w:'and',ex:'Mom and Dad are home.'},
+  {w:'a',ex:'I have a dog.'},
+  {w:'to',ex:'I like to run.'},
+  {w:'said',ex:'She said hello.'},
+  {w:'in',ex:'The bird is in the tree.'},
+  {w:'he',ex:'He is my friend.'},
+  {w:'I',ex:'I can read books.'},
+  {w:'of',ex:'A cup of milk.'},
+  {w:'it',ex:'It is very hot today.'},
+  {w:'was',ex:'She was happy.'},
+  {w:'you',ex:'Can you help me?'},
+  {w:'they',ex:'They like to play.'},
+  {w:'she',ex:'She has a red hat.'},
+  {w:'we',ex:'We go to school.'},
+  {w:'but',ex:'I like cats but not spiders.'},
+  {w:'at',ex:'Look at the bird!'},
+  {w:'his',ex:'His bag is blue.'},
+  {w:'on',ex:'The cup is on the table.'},
+  {w:'are',ex:'Dogs are fun pets.'},
+  {w:'as',ex:'She runs as fast as wind.'},
+  {w:'with',ex:'I play with my friends.'},
+  {w:'her',ex:'I like her smile.'},
+  {w:'do',ex:'Do you like cake?'},
+  {w:'an',ex:'An apple a day is good.'},
+  {w:'all',ex:'All kids love stories.'},
+  {w:'my',ex:'My name is Sam.'},
+  {w:'one',ex:'I have one sister.'},
+  {w:'would',ex:'I would like some juice.'},
+  {w:'from',ex:'I am from a big city.'}
+];
+
+const spellingWords=[
+  {emoji:'🐶',hint:'A friendly pet animal',word:'dog'},
+  {emoji:'🐱',hint:'Says meow!',word:'cat'},
+  {emoji:'☀️',hint:'Shines in the sky',word:'sun'},
+  {emoji:'🌙',hint:'Shines at night',word:'moon'},
+  {emoji:'📚',hint:'We read these',word:'book'},
+  {emoji:'🌳',hint:'Has leaves and roots',word:'tree'},
+  {emoji:'🍎',hint:'A red or green fruit',word:'apple'},
+  {emoji:'🐸',hint:'It jumps and says ribbit',word:'frog'},
+  {emoji:'🏠',hint:'We live here',word:'home'},
+  {emoji:'🐟',hint:'Lives in water',word:'fish'},
+  {emoji:'🌸',hint:'Pretty in the garden',word:'rose'},
+  {emoji:'🎈',hint:'Floats in the air',word:'ball'},
+  {emoji:'🦋',hint:'Has beautiful wings',word:'bird'},
+  {emoji:'🐘',hint:'Largest land animal',word:'elephant'},
+  {emoji:'🚗',hint:'You ride in it',word:'car'}
+];
+
+const matchData=[
+  {word:'Dog',pic:'🐶'},{word:'Cat',pic:'🐱'},
+  {word:'Apple',pic:'🍎'},{word:'Sun',pic:'☀️'},
+  {word:'Fish',pic:'🐟'},{word:'Tree',pic:'🌳'},
+  {word:'Car',pic:'🚗'},{word:'Moon',pic:'🌙'},
+  {word:'Frog',pic:'🐸'},{word:'Book',pic:'📚'},
+  {word:'Bird',pic:'🐦'},{word:'Cake',pic:'🎂'}
+];
+
+const stories=[
+  {
+    title:'🐕 The Happy Dog',
+    emoji:'🐕',
+    text:`Max is a <span class="highlight">happy</span> dog. He has brown fur and big eyes.
+Every morning, Max runs in the <span class="highlight">garden</span>. He likes to play with his red ball.
+In the afternoon, Max sits with his family. They watch TV together.
+At night, Max sleeps on a soft <span class="highlight">bed</span>. He dreams of chasing butterflies.
+Max is the best pet in the world!`,
+    qs:[
+      {q:'What color is Max\'s fur?',opts:['Black','Brown','White','Yellow'],ans:1},
+      {q:'What does Max play with?',opts:['A bone','A stick','A red ball','A cat'],ans:2},
+      {q:'Where does Max sleep?',opts:['On the floor','Under a tree','On a soft bed','In a box'],ans:2},
+      {q:'What does Max dream about?',opts:['Running in rain','Chasing butterflies','Eating cake','Playing with cats'],ans:1}
+    ]
+  },
+  {
+    title:'☀️ A Sunny Day',
+    emoji:'☀️',
+    text:`Today is a bright, <span class="highlight">sunny</span> day. The sky is blue and clear.
+Sara and her brother Tim go to the <span class="highlight">park</span>. They bring sandwiches and juice.
+Sara flies a <span class="highlight">kite</span>. It goes very high in the sky! Tim feeds the ducks near the pond.
+They eat lunch under a big oak tree. The food is delicious.
+"This is the best day ever!" says Sara with a big smile.`,
+    qs:[
+      {q:'What color is the sky?',opts:['Gray','Pink','Blue','Purple'],ans:2},
+      {q:'Where do Sara and Tim go?',opts:['The beach','The park','School','The market'],ans:1},
+      {q:'What does Sara fly?',opts:['A balloon','A kite','A plane','A flag'],ans:1},
+      {q:'What does Tim do at the pond?',opts:['Swims','Fishes','Feeds the ducks','Catches frogs'],ans:2}
+    ]
+  },
+  {
+    title:'🌧️ The Little Raindrop',
+    emoji:'💧',
+    text:`A little <span class="highlight">raindrop</span> lived high up in a cloud. His name was Drip.
+One day, Drip fell from the cloud. He landed on a beautiful <span class="highlight">flower</span>.
+The flower was thirsty. It drank Drip happily. "Thank you!" said the flower.
+Drip soaked into the soil and reached the flower's <span class="highlight">roots</span>.
+He felt very proud. He had helped something grow!`,
+    qs:[
+      {q:'Where did Drip live?',opts:['In the ocean','In a river','In a cloud','In a pond'],ans:2},
+      {q:'Where did Drip land?',opts:['On a rock','On a flower','On a leaf','On the road'],ans:1},
+      {q:'How did the flower feel?',opts:['Sad','Angry','Happy','Scared'],ans:2},
+      {q:'What did Drip reach through the soil?',opts:['A seed','The stem','The leaves','The roots'],ans:3}
+    ]
+  }
+];
+
+/* ═══════════════ STATE ═══════════════ */
+let stars=0;
+let swIndex=0, swFlipped=false;
+let spIndex=0, spAnswer=[], spCorrect=0, spWrong=0;
+let matchSelected=null, matchedCount=0;
+let storyIndex=0, storyAnswers={};
+let gramTab='nouns';
+let sortPlacements={noun:[],verb:[],adj:[]};
+
+/* ═══════════════ HELPERS ═══════════════ */
+function showSection(id){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  if(id==='alphabet') buildAlphabet();
+  if(id==='sightwords') initSW();
+  if(id==='spelling') initSpelling();
+  if(id==='matching') loadMatch();
+  if(id==='reading') loadStory();
+  if(id==='grammar') buildGrammar();
+}
+
+function addStars(n){
+  stars+=n;
+  document.getElementById('totalStars').textContent=stars;
+  if(n>0) celebrate(n);
+}
+
+function showToast(msg,emoji=''){
+  const t=document.getElementById('toast');
+  t.innerHTML=emoji+' '+msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2200);
+}
+
+function celebrate(n){
+  const c=document.createElement('div');
+  c.className='confetti';
+  const colors=['#FF6B6B','#FFD93D','#6BCB77','#6EC6F5','#A855F7','#FB923C','#F472B6'];
+  for(let i=0;i<60;i++){
+    const p=document.createElement('div');
+    p.className='confetti-piece';
+    p.style.cssText=`left:${Math.random()*100}%;background:${colors[i%colors.length]};
+      width:${8+Math.random()*8}px;height:${8+Math.random()*8}px;
+      animation-duration:${1.2+Math.random()*1.5}s;animation-delay:${Math.random()*0.5}s;
+      border-radius:${Math.random()>0.5?'50%':'2px'}`;
+    c.appendChild(p);
+  }
+  document.body.appendChild(c);
+  setTimeout(()=>c.remove(),3000);
+}
+
+function shuffle(arr){return [...arr].sort(()=>Math.random()-.5)}
+
+/* ═══════════════ ALPHABET ═══════════════ */
+function buildAlphabet(){
+  const g=document.getElementById('alphaGrid');
+  g.innerHTML='';
+  alphabet.forEach((a,i)=>{
+    const d=document.createElement('div');
+    d.className='alpha-card';
+    d.innerHTML=`<div class="big">${a.l}</div><div class="small">${a.l.toLowerCase()}</div>`;
+    d.onclick=()=>showAlphaDetail(i,d);
+    g.appendChild(d);
+  });
+  document.getElementById('alphaDetail').style.display='none';
+}
+function showAlphaDetail(i,el){
+  document.querySelectorAll('.alpha-card').forEach(c=>c.classList.remove('active-card'));
+  el.classList.add('active-card');
+  const a=alphabet[i];
+  document.getElementById('adLetter').textContent=a.l+' '+a.l.toLowerCase();
+  document.getElementById('adEmoji').textContent=a.e;
+  document.getElementById('adWord').textContent=a.l+' is for '+a.w;
+  document.getElementById('adPhonics').textContent=a.p;
+  const det=document.getElementById('alphaDetail');
+  det.style.display='block';
+  det.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+/* ═══════════════ SIGHT WORDS ═══════════════ */
+function initSW(){swIndex=0;swFlipped=false;renderSW();}
+function renderSW(){
+  const sw=sightWords[swIndex];
+  document.getElementById('fcWord').textContent=swFlipped?sw.ex:sw.w;
+  document.getElementById('fcHint').textContent=swFlipped?'':'Tap to see example';
+  const pct=((swIndex+1)/sightWords.length)*100;
+  document.getElementById('swProgress').style.width=pct+'%';
+  document.getElementById('swCounter').textContent=`Word ${swIndex+1} of ${sightWords.length}`;
+  const card=document.getElementById('flashcard');
+  const gradients=[
+    'linear-gradient(135deg,#667eea,#764ba2)',
+    'linear-gradient(135deg,#f093fb,#f5576c)',
+    'linear-gradient(135deg,#4facfe,#00f2fe)',
+    'linear-gradient(135deg,#43e97b,#38f9d7)',
+    'linear-gradient(135deg,#fa709a,#fee140)',
+  ];
+  card.style.background=gradients[swIndex%gradients.length];
+}
+function flipCard(){
+  swFlipped=!swFlipped;
+  if(swFlipped) addStars(1);
+  renderSW();
+}
+function swMove(dir){
+  swFlipped=false;
+  swIndex=(swIndex+dir+sightWords.length)%sightWords.length;
+  renderSW();
+}
+
+/* ═══════════════ SPELLING ═══════════════ */
+function initSpelling(){spIndex=0;spCorrect=0;spWrong=0;loadSpelling();}
+function loadSpelling(){
+  const q=spellingWords[spIndex];
+  const word=q.word.toUpperCase();
+  spAnswer=Array(word.length).fill('');
+  document.getElementById('spEmoji').textContent=q.emoji;
+  document.getElementById('spHint').textContent=q.hint;
+  document.getElementById('spNum').textContent=(spIndex+1);
+  document.getElementById('spFeedback').textContent='';
+  document.getElementById('spNextBtn').style.display='none';
+  // slots
+  const slots=document.getElementById('spSlots');
+  slots.innerHTML='';
+  word.split('').forEach(()=>{
+    const s=document.createElement('div');
+    s.className='slot';
+    slots.appendChild(s);
+  });
+  // shuffled letter buttons
+  const letters=shuffle(word.split(''));
+  const lb=document.getElementById('spLetters');
+  lb.innerHTML='';
+  letters.forEach(l=>{
+    const b=document.createElement('button');
+    b.className='letter-btn';
+    b.textContent=l;
+    b.onclick=()=>typeLetter(l,b);
+    lb.appendChild(b);
+  });
+  document.getElementById('spCorrect').textContent=spCorrect;
+  document.getElementById('spWrong').textContent=spWrong;
+}
+function typeLetter(l,btn){
+  const word=spellingWords[spIndex].word.toUpperCase();
+  const nextEmpty=spAnswer.indexOf('');
+  if(nextEmpty===-1) return;
+  spAnswer[nextEmpty]=l;
+  btn.disabled=true;
+  const slots=document.querySelectorAll('#spSlots .slot');
+  slots[nextEmpty].textContent=l;
+  slots[nextEmpty].classList.add('filled');
+}
+function clearSpelling(){
+  const word=spellingWords[spIndex].word.toUpperCase();
+  spAnswer=Array(word.length).fill('');
+  document.querySelectorAll('#spSlots .slot').forEach(s=>{s.textContent='';s.className='slot'});
+  document.querySelectorAll('#spLetters .letter-btn').forEach(b=>b.disabled=false);
+  document.getElementById('spFeedback').textContent='';
+}
+function checkSpelling(){
+  const word=spellingWords[spIndex].word.toUpperCase();
+  if(spAnswer.includes('')) return;
+  const attempt=spAnswer.join('');
+  const slots=document.querySelectorAll('#spSlots .slot');
+  if(attempt===word){
+    slots.forEach(s=>s.classList.add('correct'));
+    document.getElementById('spFeedback').innerHTML='<span style="color:#166534">🎉 Excellent! You spelled it right!</span>';
+    spCorrect++;addStars(3);showToast('Perfect spelling! +3 Stars','⭐');
+  } else {
+    slots.forEach((s,i)=>{
+      s.classList.remove('filled');
+      s.classList.add(spAnswer[i]===word[i]?'correct':'wrong');
+    });
+    document.getElementById('spFeedback').innerHTML='<span style="color:#991B1B">😅 Try again! The word is: <b>'+word+'</b></span>';
+    spWrong++;
+  }
+  document.getElementById('spCorrect').textContent=spCorrect;
+  document.getElementById('spWrong').textContent=spWrong;
+  document.getElementById('spNextBtn').style.display='inline-block';
+}
+function nextSpelling(){
+  spIndex=(spIndex+1)%spellingWords.length;
+  loadSpelling();
+}
+
+/* ═══════════════ MATCHING ═══════════════ */
+let matchPool=[];
+function loadMatch(){
+  matchSelected=null; matchedCount=0;
+  const pool=shuffle(matchData).slice(0,6);
+  matchPool=pool;
+  const words=shuffle(pool.map(p=>p.word));
+  const pics=shuffle(pool.map(p=>({word:p.word,pic:p.pic})));
+  const wc=document.getElementById('matchWords');
+  const pc=document.getElementById('matchPics');
+  wc.innerHTML=''; pc.innerHTML='';
+  words.forEach(w=>{
+    const d=document.createElement('div');
+    d.className='match-item match-word';
+    d.textContent=w;
+    d.dataset.word=w;
+    d.onclick=()=>matchClick('word',w,d);
+    wc.appendChild(d);
+  });
+  pics.forEach(p=>{
+    const d=document.createElement('div');
+    d.className='match-item match-pic';
+    d.textContent=p.pic;
+    d.dataset.word=p.word;
+    d.onclick=()=>matchClick('pic',p.word,d);
+    pc.appendChild(d);
+  });
+  document.getElementById('matchStatus').textContent='';
+}
+function matchClick(type,word,el){
+  if(el.classList.contains('matched')) return;
+  if(!matchSelected){
+    document.querySelectorAll('.match-item.selected').forEach(e=>e.classList.remove('selected'));
+    el.classList.add('selected');
+    matchSelected={type,word,el};
+  } else {
+    if(matchSelected.type===type){
+      document.querySelectorAll('.match-item.selected').forEach(e=>e.classList.remove('selected'));
+      el.classList.add('selected');
+      matchSelected={type,word,el};
+      return;
+    }
+    if(matchSelected.word===word){
+      matchSelected.el.classList.remove('selected'); matchSelected.el.classList.add('matched');
+      el.classList.add('matched');
+      matchedCount++;
+      addStars(2); showToast('Great match! +2 Stars','🎯');
+      if(matchedCount===matchPool.length){
+        document.getElementById('matchStatus').textContent='🎉 You matched them all! Amazing!';
+        addStars(5);
+      }
+    } else {
+      matchSelected.el.classList.remove('selected'); matchSelected.el.classList.add('wrong-match');
+      el.classList.add('wrong-match');
+      setTimeout(()=>{matchSelected.el.classList.remove('wrong-match');el.classList.remove('wrong-match');},600);
+    }
+    matchSelected=null;
+  }
+}
+
+/* ═══════════════ READING ═══════════════ */
+function loadStory(){
+  const s=stories[storyIndex];
+  storyAnswers={};
+  let html=`<div class="story-card">
+    <div class="story-title">${s.title}</div>
+    <div class="story-text">${s.text}</div>
+  </div><h3 style="font-family:'Fredoka One',cursive;color:#7C3AED;margin-bottom:14px">📝 Answer the Questions</h3>`;
+  s.qs.forEach((q,qi)=>{
+    html+=`<div class="q-card"><div class="q-text">${qi+1}. ${q.q}</div><div class="q-opts">`;
+    q.opts.forEach((opt,oi)=>{
+      html+=`<button class="q-opt" id="qopt_${qi}_${oi}" onclick="answerQ(${qi},${oi},${q.ans})">${String.fromCharCode(65+oi)}. ${opt}</button>`;
+    });
+    html+='</div></div>';
+  });
+  document.getElementById('readingContent').innerHTML=html;
+}
+function answerQ(qi,oi,correct){
+  if(storyAnswers[qi]!==undefined) return;
+  storyAnswers[qi]=oi;
+  const opts=document.querySelectorAll(`[id^="qopt_${qi}_"]`);
+  opts.forEach((o,i)=>{
+    o.disabled=true;
+    if(i===correct) o.classList.add('correct');
+    else if(i===oi) o.classList.add('wrong');
+  });
+  if(oi===correct){addStars(2);showToast('Correct answer! +2 Stars','✅');}
+  else showToast('Not quite! The correct answer is highlighted.','💡');
+}
+function nextStory(){
+  storyIndex=(storyIndex+1)%stories.length;
+  loadStory();
+}
+
+/* ═══════════════ GRAMMAR ═══════════════ */
+const gramData={
+  nouns:{
+    title:'📦 Nouns – Naming Words',
+    def:'A noun is a word that names a person, place, animal, or thing.',
+    examples:['dog','school','apple','city','teacher','book','bird','park','flower','friend'],
+    color:'noun-chip',
+    sentences:['The <b>dog</b> is happy.','I go to <b>school</b> every day.','She ate an <b>apple</b>.','The <b>teacher</b> is kind.']
+  },
+  verbs:{
+    title:'🏃 Verbs – Action Words',
+    def:'A verb is a word that shows an action or what someone does.',
+    examples:['run','eat','sleep','jump','read','write','play','sing','dance','fly'],
+    color:'verb-chip',
+    sentences:['The dog can <b>run</b> fast.','I <b>eat</b> breakfast in the morning.','Birds <b>fly</b> in the sky.','We <b>play</b> in the park.']
+  },
+  adjectives:{
+    title:'🎨 Adjectives – Describing Words',
+    def:'An adjective describes or tells more about a noun.',
+    examples:['big','small','happy','red','soft','cold','bright','tall','funny','loud'],
+    color:'adj-chip',
+    sentences:['The <b>big</b> elephant sat down.','She has a <b>red</b> dress.','The puppy is <b>soft</b>.','It was a <b>bright</b> sunny day.']
+  }
+};
+
+const sortWords=[
+  {w:'jump',type:'verb'},{w:'cat',type:'noun'},{w:'run',type:'verb'},
+  {w:'blue',type:'adj'},{w:'house',type:'noun'},{w:'big',type:'adj'},
+  {w:'sing',type:'verb'},{w:'tree',type:'noun'},{w:'happy',type:'adj'},
+  {w:'book',type:'noun'},{w:'swim',type:'verb'},{w:'soft',type:'adj'}
+];
+
+function buildGrammar(){showGram('nouns');}
+function showGram(tab){
+  gramTab=tab;
+  document.querySelectorAll('.gram-tab').forEach(t=>t.classList.remove('active'));
+  const tabs=['nouns','verbs','adjectives','sort'];
+  const idx=tabs.indexOf(tab);
+  document.querySelectorAll('.gram-tab')[idx].classList.add('active');
+  let html='';
+  if(tab==='sort'){
+    html=buildSort();
+  } else {
+    const d=gramData[tab];
+    html=`<div class="gram-card">
+      <div class="gram-title" style="color:#7C3AED">${d.title}</div>
+      <p style="color:#475569;font-size:.95rem">${d.def}</p>
+      <div class="gram-examples">${d.examples.map(e=>`<span class="gram-chip ${d.color}">${e}</span>`).join('')}</div>
+    </div>
+    <div class="gram-card">
+      <div class="gram-title">📝 Example Sentences</div>
+      <ul style="list-style:none;display:flex;flex-direction:column;gap:8px">
+        ${d.sentences.map(s=>`<li style="font-size:1rem;color:#334155;padding:8px;background:#F8FAFC;border-radius:8px">→ ${s}</li>`).join('')}
+      </ul>
+    </div>`;
+  }
+  document.getElementById('gramContent').innerHTML=html;
+  if(tab==='sort') initSort();
+}
+
+function buildSort(){
+  return `<div class="gram-card">
+    <div class="gram-title">🔀 Sort the Words</div>
+    <p style="color:#64748b;font-size:.9rem;margin-bottom:10px">Click a word to add it to the correct box!</p>
+    <div class="gram-sort-items" id="sortItems"></div>
+    <div class="sort-boxes">
+      <div class="sort-box" id="box-noun">
+        <div class="sort-box-title">📦 Noun</div>
+        <div id="placed-noun"></div>
+      </div>
+      <div class="sort-box" id="box-verb">
+        <div class="sort-box-title">🏃 Verb</div>
+        <div id="placed-verb"></div>
+      </div>
+      <div class="sort-box" id="box-adj">
+        <div class="sort-box-title">🎨 Adjective</div>
+        <div id="placed-adj"></div>
+      </div>
+    </div>
+    <div id="sortFeedback" style="text-align:center;margin-top:12px;font-weight:700;font-size:1rem;min-height:28px"></div>
+    <div style="text-align:center;margin-top:12px">
+      <button class="fc-btn next" onclick="resetSort()" style="display:inline-block">🔄 Reset</button>
+    </div>
+  </div>`;
+}
+
+let sortState={selected:null,placements:{}};
+function initSort(){
+  sortState={selected:null,placements:{}};
+  const items=document.getElementById('sortItems');
+  if(!items) return;
+  items.innerHTML='';
+  shuffle(sortWords).forEach(sw=>{
+    const d=document.createElement('div');
+    d.className='drag-word';
+    d.textContent=sw.w;
+    d.dataset.type=sw.type;
+    d.id='sw_'+sw.w;
+    d.onclick=()=>sortSelect(sw.w,sw.type,d);
+    items.appendChild(d);
+  });
+  // box click handlers
+  ['noun','verb','adj'].forEach(type=>{
+    const b=document.getElementById('box-'+type);
+    if(b) b.onclick=(e)=>{
+      if(e.target.classList.contains('placed-word')){
+        returnWord(e.target.dataset.word);
+      } else if(sortState.selected){
+        placeWord(sortState.selected.word,sortState.selected.type,type);
+      }
+    };
+  });
+}
+function sortSelect(word,type,el){
+  document.querySelectorAll('.drag-word').forEach(d=>d.style.borderColor='transparent');
+  sortState.selected={word,type,el};
+  el.style.borderColor='#7C3AED';
+}
+function placeWord(word,correctType,chosenType){
+  const el=document.getElementById('sw_'+word);
+  if(el) el.remove();
+  const correct=correctType===chosenType||(correctType==='adjectives'&&chosenType==='adj');
+  const tMap={noun:'noun',verb:'verb',adj:'adjective',adjective:'adj'};
+  const actualCorrect=(correctType===chosenType)||(correctType==='adjective'&&chosenType==='adj');
+  const colorMap={noun:'#DBEAFE',verb:'#DCFCE7',adj:'#FEF9C3'};
+  const textMap={noun:'#1E40AF',verb:'#166534',adj:'#854D0E'};
+  const placed=document.getElementById('placed-'+chosenType);
+  if(!placed) return;
+  const chip=document.createElement('span');
+  chip.className='placed-word';
+  chip.textContent=word;
+  chip.dataset.word=word;
+  chip.dataset.original=correctType;
+  const isCorrect=(correctType===chosenType)||
+    (correctType==='adjectives'&&chosenType==='adj')||
+    (correctType==='adj'&&chosenType==='adj');
+  chip.style.background=isCorrect?colorMap[chosenType]:'#FFF1F2';
+  chip.style.color=isCorrect?textMap[chosenType]:'#991B1B';
+  chip.style.border=isCorrect?'none':'2px solid #FF6B6B';
+  placed.appendChild(chip);
+  sortState.selected=null;
+  if(isCorrect){addStars(1);document.getElementById('sortFeedback').innerHTML='<span style="color:#166534">✅ Correct! Great job!</span>';}
+  else document.getElementById('sortFeedback').innerHTML='<span style="color:#991B1B">❌ Try again! Tap the word to return it.</span>';
+}
+function returnWord(word){
+  const items=document.getElementById('sortItems');
+  document.querySelectorAll('.placed-word').forEach(p=>{
+    if(p.dataset.word===word){
+      p.remove();
+      const orig=sortWords.find(s=>s.w===word);
+      if(orig&&items){
+        const d=document.createElement('div');
+        d.className='drag-word';
+        d.textContent=word;
+        d.dataset.type=orig.type;
+        d.id='sw_'+word;
+        d.onclick=()=>sortSelect(word,orig.type,d);
+        items.appendChild(d);
+      }
+    }
+  });
+}
+function resetSort(){initSort();}
+
+/* ═══════════════ INIT ═══════════════ */
+showSection('home');
+</script>
+</body>
+</html>
